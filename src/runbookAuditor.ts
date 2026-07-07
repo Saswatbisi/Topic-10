@@ -55,4 +55,50 @@ export class RunbookAuditor {
       violations
     };
   }
+
+  // 3. Audit RCA Report document format
+  auditRCAReport(content: string): AuditReport {
+    const violations: string[] = [];
+
+    const hasTitle = /Title/i.test(content);
+    if (!hasTitle) {
+      violations.push("RCA Violation: Report must specify the incident title.");
+    }
+
+    const hasTimeline = /Timeline/i.test(content);
+    if (!hasTimeline) {
+      violations.push("RCA Violation: Report must specify the timeline logs.");
+    }
+
+    const hasPreventative = /Preventative/i.test(content) || /Action/i.test(content);
+    if (!hasPreventative) {
+      violations.push("RCA Violation: Report must specify preventative actions.");
+    }
+
+    return {
+      valid: violations.length === 0,
+      violations
+    };
+  }
 }
+
+export interface AlertStatus {
+  alertFired: boolean;
+  alertName: string;
+}
+
+export class PrometheusAlertSimulator {
+  checkCpuAlert(cpuUtilization: number, durationMinutes: number): AlertStatus {
+    if (cpuUtilization > 85 && durationMinutes >= 5) {
+      return {
+        alertFired: true,
+        alertName: 'K8sPodCpuUtilizationHigh'
+      };
+    }
+    return {
+      alertFired: false,
+      alertName: 'K8sPodCpuUtilizationHigh'
+    };
+  }
+}
+
