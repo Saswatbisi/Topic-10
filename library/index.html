@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium Enterprise SaaS UI Component Library showcasing BEM conventions, CSS Custom Properties, Subgrid layouts, and native HTML5 Popovers.">
+  <title>SaaS UI Component Library - Capstone Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="saas-library.css">
+</head>
+<body>
+
+  <!-- Semantic Header Layout -->
+  <header class="saas-header" id="main-header">
+    <div class="saas-header__brand">
+      <span class="saas-header__logo" aria-hidden="true">⚡</span>
+      <h1 class="saas-header__title">SaaSify Component Library</h1>
+    </div>
+    
+    <!-- Navigation and Native Popover Trigger -->
+    <nav class="saas-nav" aria-label="Main Navigation">
+      <button class="saas-nav__btn" id="popover-trigger" popovertarget="saas-dropdown">
+        Toggle Actions
+      </button>
+    </nav>
+  </header>
+
+  <!-- Native HTML5 Popover Menu overlay -->
+  <div id="saas-dropdown" class="saas-dropdown" popover>
+    <ul class="saas-dropdown__menu" role="menu">
+      <li class="saas-dropdown__item" role="none">
+        <a href="#profile" class="saas-dropdown__link" role="menuitem">Profile Settings</a>
+      </li>
+      <li class="saas-dropdown__item" role="none">
+        <a href="#billing" class="saas-dropdown__link" role="menuitem">Billing Plans</a>
+      </li>
+      <li class="saas-dropdown__item" role="none">
+        <a href="#keys" class="saas-dropdown__link" role="menuitem">API Access Keys</a>
+      </li>
+      <li class="saas-dropdown__item" role="none">
+        <hr class="saas-dropdown__divider">
+      </li>
+      <li class="saas-dropdown__item" role="none">
+        <a href="#logout" class="saas-dropdown__link saas-dropdown__link--danger" role="menuitem">Logout</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Hero Showcase Section -->
+  <section class="saas-hero" style="text-align: center; padding: 4rem 2rem; background: var(--color-background-offset, #f9fafb); border-bottom: 1px solid var(--color-border, #e5e7eb);">
+    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--color-text);">Scale Your SaaS Effortlessly</h2>
+    <p style="font-size: 1.2rem; color: var(--color-text-muted); max-width: 600px; margin: 0 auto 2rem;">A fully compliant, performant, and premium design system build to power next-generation web platforms.</p>
+    
+    <!-- Responsive picture tag with WebP/AVIF media formats and lazy loading -->
+    <picture>
+      <source srcset="assets/hero.avif" type="image/avif">
+      <source srcset="assets/hero.webp" type="image/webp">
+      <img src="assets/hero.png" alt="SaaSify Platform Dashboard Hero" loading="lazy" style="width: 100%; max-width: 800px; height: auto; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+    </picture>
+  </section>
+
+  <!-- Main Pricing Layout Showcase -->
+  <main>
+    <section class="saas-pricing" id="pricing-plans" aria-labelledby="pricing-title">
+      <div class="saas-pricing__header">
+        <h2 class="saas-pricing__title" id="pricing-title">Simple, Transparent Pricing</h2>
+        <p class="saas-pricing__subtitle">Select a plan tailored to your team's size and scaling speed.</p>
+      </div>
+
+      <!-- CSS Grid Pricing Container -->
+      <div class="saas-pricing__grid pricing-grid" id="pricing-grid-container">
+        
+        <!-- Starter Card: Subgrid Card Item 1 -->
+        <article class="saas-card card-item" id="card-starter">
+          <div class="saas-card__header">
+            <h3 class="saas-card__title">Starter</h3>
+            <p class="saas-card__description">Perfect for small projects, indie hackers, and hobbyists.</p>
+          </div>
+          <div class="saas-card__features">
+            <ul class="saas-card__feature-list">
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> 1 Project Workspace
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> 5GB Cached Storage
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Standard Email Support
+              </li>
+            </ul>
+          </div>
+          <div class="saas-card__price">
+            <span class="saas-card__currency">$</span>
+            <span class="saas-card__amount">0</span>
+            <span class="saas-card__period">/month</span>
+          </div>
+          <div class="saas-card__footer">
+            <button class="saas-card__button" id="btn-starter" aria-label="Confirm starter item selection" aria-describedby="starter-details">Get Started</button>
+            <div id="starter-details" style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--color-text-muted);">Selecting this enrolls you in the course.</div>
+          </div>
+        </article>
+
+        <!-- Pro Team Card (Featured): Subgrid Card Item 2 -->
+        <article class="saas-card saas-card--featured card-item" id="card-pro">
+          <div class="saas-card__header">
+            <span class="saas-card__badge" role="status">MOST POPULAR</span>
+            <h3 class="saas-card__title">Pro Team</h3>
+            <p class="saas-card__description">All the power of our scaling engine with priority queues.</p>
+          </div>
+          <div class="saas-card__features">
+            <ul class="saas-card__feature-list">
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Unlimited Workspaces
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> 500GB Fast Storage
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> 24/7 Priority Support
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Advanced Team Collaboration
+              </li>
+            </ul>
+          </div>
+          <div class="saas-card__price">
+            <span class="saas-card__currency">$</span>
+            <span class="saas-card__amount">49</span>
+            <span class="saas-card__period">/month</span>
+          </div>
+          <div class="saas-card__footer">
+            <button class="saas-card__button saas-card__button--featured" id="btn-pro" aria-label="Confirm pro team item selection" aria-describedby="pro-details">Try Pro Free</button>
+            <div id="pro-details" style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--color-text-muted);">Selecting this enrolls you in the course.</div>
+          </div>
+        </article>
+
+        <!-- Enterprise Card: Subgrid Card Item 3 -->
+        <article class="saas-card card-item" id="card-enterprise">
+          <div class="saas-card__header">
+            <h3 class="saas-card__title">Enterprise</h3>
+            <p class="saas-card__description">Dedicated cloud resources with SLA and full regulatory compliance.</p>
+          </div>
+          <div class="saas-card__features">
+            <ul class="saas-card__feature-list">
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Custom Dedicated Workspaces
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Multi-region High Availability
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Dedicated SLA Support (Under 1hr)
+              </li>
+              <li class="saas-card__feature-item">
+                <span aria-hidden="true">✓</span> Custom SAML SSO Settings
+              </li>
+            </ul>
+          </div>
+          <div class="saas-card__price">
+            <span class="saas-card__currency">$</span>
+            <span class="saas-card__amount">199</span>
+            <span class="saas-card__period">/month</span>
+          </div>
+          <div class="saas-card__footer">
+            <button class="saas-card__button" id="btn-enterprise" aria-label="Confirm enterprise item selection" aria-describedby="enterprise-details">Contact Sales</button>
+            <div id="enterprise-details" style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--color-text-muted);">Selecting this contacts our sales team.</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align: center; margin-top: 5rem; padding: 2rem; color: var(--color-text-muted); font-size: 0.85rem; border-top: 1px solid var(--color-border);" id="main-footer">
+    <p>&copy; 2026 SaaSify, Inc. All rights reserved. Built with CSS Subgrid, BEM, and HTML5 Popover API.</p>
+  </footer>
+
+</body>
+</html>
