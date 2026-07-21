@@ -1,8 +1,8 @@
 {
-  "name": "topic-10-accessibility-deployment",
+  "name": "topic-10-capstone-2",
   "version": "1.0.0",
-  "description": "Topic 10: Capstone Part 2 — WCAG 2.2 AAA Accessibility Audit, Core Web Vitals Optimisation and GitHub Pages Deployment",
-  "main": "dist/accessibilityAuditor.js",
+  "description": "Topic 10: Capstone Part 2 - Runbook, Architecture Document, Incident Simulation & Final Demo",
+  "main": "dist/runbookAuditor.js",
   "scripts": {
     "build": "tsc",
     "test": "jest"
